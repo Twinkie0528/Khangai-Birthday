@@ -1,0 +1,13 @@
+# Playwright MCP screenshots / logs
+.playwright-mcp/
+
+# Raw source materials (not needed for the site)
+/asset/
+/music/
+/*.pptx
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vercel
+node_modules/
