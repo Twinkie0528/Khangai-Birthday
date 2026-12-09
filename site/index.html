@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Миний анхны төрсөн өдөр</title>
 <meta name="claude:search" content="A phone-style first birthday invitation in warm cream and deep red, decorated with hand-drawn doodles: ribbon bows, sparkles, a party hat, a layered cake and a crayon number one. Guests tap to open it, then scroll through a short story told in the baby's voice in Mongolian, the date, the venue with a map link and a live countdown. Also called a digital birthday invite, e-invitation or web invitation.">
+<link rel="icon" href="img/vinyl.webp" type="image/webp">
+<link rel="preload" as="image" href="img/laugh.webp" fetchpriority="high">
+<link rel="preload" as="image" href="video/intro-first.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pangolin&family=Shantell+Sans:wght@500;700;800&display=swap" rel="stylesheet">
@@ -14,12 +17,12 @@
    PICTURE: the baby as a cut-out sticker sitting behind a doodled cake, a big crayon "1" behind him.
    COLOUR and TYPE: cream paper, deep red ink, black pen lines; Shantell Sans marker caps + Pangolin handwriting.
    LAYOUT: one phone-width column, cover card first, then the story section by section. */
-:root{color-scheme:light;--bg:#f3eee8;--paper:#fbf8f3;--red:#8e1219;--red2:#b3222b;--deep:#4f080c;--ink:#2e2424;--mute:#6d5f5c}
+:root{color-scheme:light;--bg:#f3ece7;--paper:#fbf8f3;--red:#8e1219;--red2:#b3222b;--deep:#4f080c;--ink:#2e2424;--mute:#6d5f5c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Pangolin,"Comic Sans MS",cursive;overflow-x:clip}
 body.locked{overflow:hidden}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 .col{width:min(100%,440px);margin-inline:auto;position:relative}
 .mark{font-family:"Shantell Sans",Pangolin,cursive;font-weight:800;color:var(--red);text-transform:uppercase;line-height:1.08;letter-spacing:.04em;margin:0}
 .script{font-family:"Shantell Sans",cursive;font-weight:500;color:var(--red);letter-spacing:.12em;font-size:22px;margin:0;text-align:center}
@@ -52,11 +55,24 @@ main{overflow-x:clip}
 .btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--deep)}
 .btn:focus-visible{outline:3px dashed var(--red);outline-offset:4px}
 .pulse{animation:pulse 2.2s ease-in-out infinite}
+.load{min-height:1.5em;margin:14px 0 0;font-size:14px;color:var(--mute);transition:opacity .4s}
+.load.done{opacity:0}
+.btn.wait{opacity:.75;cursor:progress}
 @keyframes pulse{0%,100%{scale:1}50%{scale:1.05}}
 
 /* sections */
-section{position:relative;padding:76px 28px}
-.hero{padding-top:34px;text-align:center}
+section{position:relative;padding:104px 28px}
+.hero{padding-top:150px;text-align:center}
+/* opening film: mum and dad meet, a heart forms, and the cord grows out of it */
+.intro{position:relative;z-index:1;display:flex;justify-content:center}
+.intro video{display:block;width:min(100%,calc(100svh*9/16));height:auto;aspect-ratio:9/16;background:var(--bg);
+  /* soft edges: the film melts into the page whatever colour profile the browser gives it */
+  -webkit-mask:linear-gradient(90deg,#0000 calc(50% - 17px),#000 calc(50% - 12px),#000 calc(50% + 12px),#0000 calc(50% + 17px)),linear-gradient(#0000,#000 3%,#000 95%,#0000);-webkit-mask-composite:source-over;
+  mask:linear-gradient(90deg,#0000 calc(50% - 17px),#000 calc(50% - 12px),#000 calc(50% + 12px),#0000 calc(50% + 17px)),linear-gradient(#0000,#000 3%,#000 95%,#0000)}
+/* (the narrow centre strip stays solid so the film's cord reaches the very bottom edge) */
+.skip{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;font:600 14px "Shantell Sans",cursive;color:var(--red);background:#fbf8f3d9;border:1.5px solid var(--red);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
+.skip.show{opacity:1;pointer-events:auto}
+.skip:focus-visible{outline:3px dashed var(--red);outline-offset:3px}
 .hero h2{font-size:clamp(28px,8.4vw,36px);min-height:2.2em}
 .stage{position:relative;width:100%;aspect-ratio:1/1.12;margin:26px auto 0}
 .one{position:absolute;left:-2%;top:2%;width:58%;height:78%;overflow:visible}
@@ -139,11 +155,22 @@ footer p{margin:6px 0 0}
 /* cord */
 #cord{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;overflow:visible}
 /* the baby growing up on the tip of the cord */
-#kid{position:absolute;left:0;top:0;width:120px;height:120px;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s}
-#kid.vis{opacity:1}
-#kid img{position:absolute;inset:0;width:100%;height:100%;opacity:0;scale:.72;transform-origin:50% 0;transition:opacity .5s ease,scale .7s cubic-bezier(.3,1.5,.5,1)}
-#kid img.on{opacity:1;scale:1}
-#footbow{height:190px}
+.st{position:absolute;left:0;top:0;width:130px;height:130px;z-index:2;pointer-events:none;opacity:0;scale:0}
+.st img{width:100%;height:100%}
+.brp{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s cubic-bezier(.4,0,.2,1)}
+.br.on .brp{stroke-dashoffset:0}
+.st.fin{transform-origin:50% 0}
+.st.pop{animation:bonk .95s cubic-bezier(.25,.9,.3,1.15) forwards;transform-origin:50% 0}
+.st.pop:not(.fin){animation-delay:.42s}
+.st.pop img{animation:bob 3.6s 1s ease-in-out infinite}
+.st.fin.pop img{animation:none}
+@keyframes bonk{0%{opacity:0;scale:0;rotate:-16deg}40%{opacity:1;scale:1.2;rotate:7deg}60%{scale:.9;rotate:-4deg}78%{scale:1.05;rotate:2deg}100%{opacity:1;scale:1;rotate:0deg}}
+@keyframes bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -5px;rotate:2deg}}
+.st .b{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;color:var(--red);opacity:0}
+.st.pop .b{animation:burst .8s .12s ease-out forwards}
+.st.pop:not(.fin) .b{animation-delay:.54s}
+@keyframes burst{0%{opacity:1;transform:rotate(var(--a)) translateX(10px) scale(.3)}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--r)) scale(1)}}
+#footbow{height:200px}
 section,.hero{z-index:1}
 
 /* reveal */
@@ -151,7 +178,7 @@ section,.hero{z-index:1}
 .rv.in{opacity:1;translate:0 0}
 .rv.pop{translate:0 0;scale:.85}.rv.pop.in{scale:1}
 .firsts li.rv{translate:-24px 0}.firsts li.rv.in{translate:0 0}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.cut,.cake,.stage .hat{opacity:1!important;translate:0 0!important;scale:1!important}.one .ol{stroke-dashoffset:0}.one .fl{opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.cut,.cake,.stage .hat{opacity:1!important;translate:0 0!important;scale:1!important}.one .ol{stroke-dashoffset:0}.one .fl{opacity:1}.st.pop{opacity:1!important;scale:1!important}.brp{stroke-dashoffset:0!important}}
 @media(min-width:700px){body{background:radial-gradient(#e7dfd6 1px,transparent 1.2px) 0 0/18px 18px,var(--bg)}main.col{background:var(--bg);box-shadow:0 0 0 1px #8e12190f,0 30px 80px -40px #4f080c44}}
 </style>
 </head>
@@ -172,6 +199,7 @@ section,.hero{z-index:1}
     <symbol id="hat" viewBox="0 0 100 130"><g filter="url(#rough)"><path d="M50 18 88 118Q50 132 12 118z" fill="url(#hatch)" stroke="#5e0a0f" stroke-width="2.5" stroke-linejoin="round"/><g fill="#fbf8f3"><circle cx="45" cy="62" r="3.2"/><circle cx="60" cy="86" r="3.6"/><circle cx="36" cy="100" r="3.4"/><circle cx="64" cy="110" r="3"/><circle cx="52" cy="40" r="2.6"/></g><path d="M50 3l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#8e1219" stroke="#5e0a0f" stroke-width="1.6" stroke-linejoin="round"/></g></symbol>
     <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
     <symbol id="cake" viewBox="0 0 300 270"><g stroke="#231c1c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" filter="url(#rough)"><path d="M128 236 C132 246 124 254 106 259 L194 259 C176 254 168 246 172 236 Z" fill="#f1ebdd"/><path d="M137 240 C139 248 135 253 126 257 M163 240 C161 248 165 253 174 257" fill="none" stroke-width=".9" opacity=".6"/><ellipse cx="150" cy="260" rx="50" ry="6" fill="#f1ebdd"/><path d="M30.6 232.0 Q26.6 237.0 31.6 241.0 Q150 256.0 268.4 241.0 Q273.4 237.0 269.4 232.0 Q150 247.0 30.6 232.0 Z" fill="#f1ebdd"/><path d="M31.2 224.0 Q27.2 229.0 32.2 233.0 Q150 248.0 267.8 233.0 Q272.8 229.0 268.8 224.0 Q150 239.0 31.2 224.0 Z" fill="#f1ebdd"/><path d="M31.8 216.0 Q27.8 221.0 32.8 225.0 Q150 240.0 267.2 225.0 Q272.2 221.0 268.2 216.0 Q150 231.0 31.8 216.0 Z" fill="#f1ebdd"/><path d="M32.4 208.0 Q28.4 213.0 33.4 217.0 Q150 232.0 266.6 217.0 Q271.6 213.0 267.6 208.0 Q150 223.0 32.4 208.0 Z" fill="#f1ebdd"/><path d="M33.0 200.0 Q29.0 205.0 34.0 209.0 Q150 224.0 266.0 209.0 Q271.0 205.0 267.0 200.0 Q150 215.0 33.0 200.0 Z" fill="#f1ebdd"/><path d="M37.0 150.0 L37.0 200.0 A113 19 0 0 0 263.0 200.0 L263.0 150.0 Z" fill="#f1ebdd"/><g clip-path="url(#ck1)" stroke="#231c1c" stroke-width=".9" opacity=".55"><path d="M40.0 155.9 L42.0 208.9 M43.2 157.9 L45.2 208.5 M46.4 157.2 L48.4 204.4 M49.6 154.3 L51.6 201.8 M52.8 154.2 L54.8 201.3 M56.0 154.4 L58.0 203.5 M59.2 156.5 L61.2 195.0 M62.4 154.7 L64.4 199.8 M65.6 157.8 L67.6 191.4 M260.0 157.5 L258.0 206.5 M256.8 159.9 L254.8 208.8 M253.6 159.2 L251.6 205.2 M250.4 154.9 L248.4 205.7 M247.2 155.9 L245.2 197.5 M244.0 155.1 L242.0 198.6 M240.8 157.8 L238.8 199.5 M237.6 157.3 L235.6 201.4 M234.4 154.4 L232.4 198.8"/></g><path d="M53.0 165.7 L53.0 171.9 M50.8 165.7 L50.8 170.9 M48.6 165.7 L48.6 171.2 M84.6 171.5 L84.6 179.4 M86.8 171.5 L86.8 176.8 M89.0 171.5 L89.0 174.5 M85.1 171.6 L85.1 178.6 M82.9 171.6 L82.9 177.4 M80.7 171.6 L80.7 177.4 M118.9 174.3 L118.9 184.0 M121.1 174.3 L121.1 181.7 M123.3 174.3 L123.3 179.8 M122.4 174.4 L122.4 182.5 M120.2 174.4 L120.2 181.8 M118.0 174.4 L118.0 177.7 M135.2 174.8 L135.2 184.3 M137.4 174.8 L137.4 182.7 M139.6 174.8 L139.6 182.2 M134.6 174.8 L134.6 183.8 M132.4 174.8 L132.4 180.8 M130.2 174.8 L130.2 179.8 M158.5 174.9 L158.5 180.5 M160.7 174.9 L160.7 182.1 M162.9 174.9 L162.9 178.3 M160.1 174.9 L160.1 180.3 M157.9 174.9 L157.9 180.0 M155.7 174.9 L155.7 178.7 M191.4 173.7 L191.4 180.4 M193.6 173.7 L193.6 177.9 M195.8 173.7 L195.8 176.7 M195.0 173.4 L195.0 179.2 M192.8 173.4 L192.8 177.9 M190.6 173.4 L190.6 178.2 M208.5 172.3 L208.5 177.4 M210.7 172.3 L210.7 180.6 M212.9 172.3 L212.9 178.3 M208.3 172.3 L208.3 178.0 M206.1 172.3 L206.1 177.5 M203.9 172.3 L203.9 177.0 M220.8 170.8 L220.8 177.6 M223.0 170.8 L223.0 175.4 M225.2 170.8 L225.2 178.1 M223.8 170.4 L223.8 180.3 M221.6 170.4 L221.6 176.7 M219.4 170.4 L219.4 175.8 M247.4 165.6 L247.4 171.1 M249.6 165.6 L249.6 170.1 M251.8 165.6 L251.8 170.3" stroke-width=".8" opacity=".6"/><path d="M37.0 150.0 C35.0 156.0 38.0 159.0 41.0 160.0 Q48.2 160.8 55.5 165.4 C56.5 168.2 52.3 175.3 68.8 175.3 C85.3 175.3 81.1 173.0 82.1 170.2 Q84.8 168.0 87.6 170.8 C88.6 174.4 84.1 179.7 102.0 179.7 C119.9 179.7 115.4 176.8 116.4 173.1 Q120.7 170.8 124.9 173.5 C125.9 178.1 124.0 182.2 128.8 182.2 C133.6 182.2 131.7 178.4 132.7 173.8 Q134.9 171.3 137.1 173.9 C138.1 190.0 134.8 203.3 146.5 203.3 C158.2 203.3 155.0 190.1 156.0 174.0 Q159.3 171.4 162.6 173.9 C163.6 191.2 159.4 205.3 175.7 205.3 C192.0 205.3 187.9 190.1 188.9 172.8 Q193.2 170.1 197.5 172.2 C198.5 185.7 196.4 196.8 201.7 196.8 C207.0 196.8 205.0 185.0 206.0 171.5 Q208.4 168.8 210.8 171.0 C211.8 176.0 209.9 180.1 214.5 180.1 C219.2 180.1 217.3 175.2 218.3 170.1 Q222.3 167.1 226.3 169.0 C227.3 177.4 224.1 184.3 235.6 184.3 C247.2 184.3 243.9 173.7 244.9 165.3 Q252.0 158.0 259.0 160.0 C262.0 159.0 265.0 156.0 263.0 150.0 A113 19 0 0 0 37.0 150.0 Z" fill="#fbf8f1"/><path d="M76.0 98.0 L76.0 142.0 A74 14 0 0 0 224.0 142.0 L224.0 98.0 Z" fill="#f1ebdd"/><g clip-path="url(#ck2)" stroke="#231c1c" stroke-width=".9" opacity=".55"><path d="M79.0 103.6 L81.0 141.4 M82.2 103.0 L84.2 148.3 M85.4 107.7 L87.4 142.0 M88.6 102.9 L90.6 140.7 M91.8 102.2 L93.8 139.6 M95.0 107.9 L97.0 135.1 M98.2 106.2 L100.2 139.9 M101.4 104.2 L103.4 139.6 M104.6 106.6 L106.6 134.8 M221.0 106.7 L219.0 146.4 M217.8 103.3 L215.8 140.4 M214.6 107.9 L212.6 138.8 M211.4 106.8 L209.4 137.9 M208.2 106.4 L206.2 142.6 M205.0 105.1 L203.0 140.1 M201.8 102.2 L199.8 142.2 M198.6 103.7 L196.6 138.7 M195.4 106.2 L193.4 130.5"/></g><path d="M86.1 110.0 L86.1 116.1 M83.9 110.0 L83.9 115.3 M81.7 110.0 L81.7 114.5 M110.4 114.8 L110.4 121.0 M112.6 114.8 L112.6 121.8 M114.8 114.8 L114.8 119.1 M110.8 114.9 L110.8 122.0 M108.6 114.9 L108.6 119.5 M106.4 114.9 L106.4 122.4 M122.6 116.0 L122.6 122.8 M124.8 116.0 L124.8 122.3 M127.0 116.0 L127.0 121.9 M124.9 116.2 L124.9 125.7 M122.7 116.2 L122.7 122.3 M120.5 116.2 L120.5 123.8 M152.6 117.0 L152.6 124.5 M154.8 117.0 L154.8 123.7 M157.0 117.0 L157.0 122.6 M152.4 117.0 L152.4 122.1 M150.2 117.0 L150.2 123.2 M148.0 117.0 L148.0 120.9 M176.8 116.0 L176.8 121.1 M179.0 116.0 L179.0 124.0 M181.2 116.0 L181.2 119.9 M179.5 115.8 L179.5 123.2 M177.3 115.8 L177.3 123.5 M175.1 115.8 L175.1 121.6 M194.8 114.1 L194.8 120.8 M197.0 114.1 L197.0 120.7 M199.2 114.1 L199.2 119.9 M191.9 114.5 L191.9 123.5 M189.7 114.5 L189.7 119.1 M187.5 114.5 L187.5 120.3 M205.5 112.2 L205.5 118.5 M207.7 112.2 L207.7 117.6 M209.9 112.2 L209.9 119.1" stroke-width=".8" opacity=".6"/><path d="M76.0 98.0 C74.0 104.0 77.0 106.0 80.0 106.5 Q84.3 105.9 88.6 109.8 C89.6 117.4 86.2 127.3 98.2 127.3 C110.3 127.3 106.9 121.1 107.9 113.5 Q110.6 111.4 113.3 114.2 C114.3 118.0 112.5 121.8 116.7 121.8 C120.9 121.8 119.1 118.7 120.1 114.8 Q123.7 112.6 127.4 115.3 C128.4 123.5 124.6 130.8 138.7 130.8 C152.8 130.8 149.1 124.2 150.1 116.0 Q152.5 113.5 154.9 116.0 C155.9 121.6 152.6 126.2 164.6 126.2 C176.7 126.2 173.3 120.9 174.3 115.2 Q178.2 112.4 182.0 114.6 C183.0 127.0 180.8 137.1 187.1 137.1 C193.5 137.1 191.3 125.9 192.3 113.5 Q193.3 110.8 194.4 113.2 C195.4 116.8 193.4 119.7 198.7 119.7 C204.1 119.7 202.0 115.3 203.0 111.8 Q211.5 104.5 220.0 106.5 C223.0 106.0 226.0 104.0 224.0 98.0 A74 14 0 0 0 76.0 98.0 Z" fill="#fbf8f1"/><ellipse cx="150" cy="98" rx="62" ry="9" fill="none" stroke-width=".9" opacity=".35"/><path d="M193 50 h14 v48 q-7 4 -14 0 z" fill="#fbf8f1"/><path d="M193 60 l14 -7 M193 72 l14 -7 M193 84 l14 -7 M193 96 l14 -7" stroke="#a8161f" stroke-width="2.6" fill="none"/><path d="M200 50 v-8" fill="none" stroke-width="1.6"/></g><g fill="none" stroke="#a8161f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M150 166 C134 146 104 148 112 162 C118 172 138 170 150 166 Z"/><path d="M150 166 C166 146 196 148 188 162 C182 172 162 170 150 166 Z"/><path d="M148 168 C144 190 140 214 134 240"/><path d="M152 168 C158 190 162 212 170 238"/><circle cx="150" cy="166" r="3.2" fill="#a8161f"/></g><path class="flame" d="M200 14c8 10 10 17 4 23-3 3-6 3-8 0-6-6-4-13 4-23z" fill="#e3a23a" stroke="#231c1c" stroke-width="1.8" style="transform-box:fill-box"/></symbol>
+    <symbol id="cake2" viewBox="0 0 300 270"><g stroke="#231c1c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" filter="url(#rough)"><path d="M128 236 C132 246 124 254 106 259 L194 259 C176 254 168 246 172 236 Z" fill="#f1ebdd"/><path d="M137 240 C139 248 135 253 126 257 M163 240 C161 248 165 253 174 257" fill="none" stroke-width=".9" opacity=".6"/><ellipse cx="150" cy="260" rx="50" ry="6" fill="#f1ebdd"/><path d="M30.6 232.0 Q26.6 237.0 31.6 241.0 Q150 256.0 268.4 241.0 Q273.4 237.0 269.4 232.0 Q150 247.0 30.6 232.0 Z" fill="#f1ebdd"/><path d="M31.2 224.0 Q27.2 229.0 32.2 233.0 Q150 248.0 267.8 233.0 Q272.8 229.0 268.8 224.0 Q150 239.0 31.2 224.0 Z" fill="#f1ebdd"/><path d="M31.8 216.0 Q27.8 221.0 32.8 225.0 Q150 240.0 267.2 225.0 Q272.2 221.0 268.2 216.0 Q150 231.0 31.8 216.0 Z" fill="#f1ebdd"/><path d="M32.4 208.0 Q28.4 213.0 33.4 217.0 Q150 232.0 266.6 217.0 Q271.6 213.0 267.6 208.0 Q150 223.0 32.4 208.0 Z" fill="#f1ebdd"/><path d="M33.0 200.0 Q29.0 205.0 34.0 209.0 Q150 224.0 266.0 209.0 Q271.0 205.0 267.0 200.0 Q150 215.0 33.0 200.0 Z" fill="#f1ebdd"/><path d="M37.0 150.0 L37.0 200.0 A113 19 0 0 0 263.0 200.0 L263.0 150.0 Z" fill="#f1ebdd"/><g clip-path="url(#ck1)" stroke="#231c1c" stroke-width=".9" opacity=".55"><path d="M40.0 155.9 L42.0 208.9 M43.2 157.9 L45.2 208.5 M46.4 157.2 L48.4 204.4 M49.6 154.3 L51.6 201.8 M52.8 154.2 L54.8 201.3 M56.0 154.4 L58.0 203.5 M59.2 156.5 L61.2 195.0 M62.4 154.7 L64.4 199.8 M65.6 157.8 L67.6 191.4 M260.0 157.5 L258.0 206.5 M256.8 159.9 L254.8 208.8 M253.6 159.2 L251.6 205.2 M250.4 154.9 L248.4 205.7 M247.2 155.9 L245.2 197.5 M244.0 155.1 L242.0 198.6 M240.8 157.8 L238.8 199.5 M237.6 157.3 L235.6 201.4 M234.4 154.4 L232.4 198.8"/></g><path d="M53.0 165.7 L53.0 171.9 M50.8 165.7 L50.8 170.9 M48.6 165.7 L48.6 171.2 M84.6 171.5 L84.6 179.4 M86.8 171.5 L86.8 176.8 M89.0 171.5 L89.0 174.5 M85.1 171.6 L85.1 178.6 M82.9 171.6 L82.9 177.4 M80.7 171.6 L80.7 177.4 M118.9 174.3 L118.9 184.0 M121.1 174.3 L121.1 181.7 M123.3 174.3 L123.3 179.8 M122.4 174.4 L122.4 182.5 M120.2 174.4 L120.2 181.8 M118.0 174.4 L118.0 177.7 M135.2 174.8 L135.2 184.3 M137.4 174.8 L137.4 182.7 M139.6 174.8 L139.6 182.2 M134.6 174.8 L134.6 183.8 M132.4 174.8 L132.4 180.8 M130.2 174.8 L130.2 179.8 M158.5 174.9 L158.5 180.5 M160.7 174.9 L160.7 182.1 M162.9 174.9 L162.9 178.3 M160.1 174.9 L160.1 180.3 M157.9 174.9 L157.9 180.0 M155.7 174.9 L155.7 178.7 M191.4 173.7 L191.4 180.4 M193.6 173.7 L193.6 177.9 M195.8 173.7 L195.8 176.7 M195.0 173.4 L195.0 179.2 M192.8 173.4 L192.8 177.9 M190.6 173.4 L190.6 178.2 M208.5 172.3 L208.5 177.4 M210.7 172.3 L210.7 180.6 M212.9 172.3 L212.9 178.3 M208.3 172.3 L208.3 178.0 M206.1 172.3 L206.1 177.5 M203.9 172.3 L203.9 177.0 M220.8 170.8 L220.8 177.6 M223.0 170.8 L223.0 175.4 M225.2 170.8 L225.2 178.1 M223.8 170.4 L223.8 180.3 M221.6 170.4 L221.6 176.7 M219.4 170.4 L219.4 175.8 M247.4 165.6 L247.4 171.1 M249.6 165.6 L249.6 170.1 M251.8 165.6 L251.8 170.3" stroke-width=".8" opacity=".6"/><path d="M37.0 150.0 C35.0 156.0 38.0 159.0 41.0 160.0 Q48.2 160.8 55.5 165.4 C56.5 168.2 52.3 175.3 68.8 175.3 C85.3 175.3 81.1 173.0 82.1 170.2 Q84.8 168.0 87.6 170.8 C88.6 174.4 84.1 179.7 102.0 179.7 C119.9 179.7 115.4 176.8 116.4 173.1 Q120.7 170.8 124.9 173.5 C125.9 178.1 124.0 182.2 128.8 182.2 C133.6 182.2 131.7 178.4 132.7 173.8 Q134.9 171.3 137.1 173.9 C138.1 190.0 134.8 203.3 146.5 203.3 C158.2 203.3 155.0 190.1 156.0 174.0 Q159.3 171.4 162.6 173.9 C163.6 191.2 159.4 205.3 175.7 205.3 C192.0 205.3 187.9 190.1 188.9 172.8 Q193.2 170.1 197.5 172.2 C198.5 185.7 196.4 196.8 201.7 196.8 C207.0 196.8 205.0 185.0 206.0 171.5 Q208.4 168.8 210.8 171.0 C211.8 176.0 209.9 180.1 214.5 180.1 C219.2 180.1 217.3 175.2 218.3 170.1 Q222.3 167.1 226.3 169.0 C227.3 177.4 224.1 184.3 235.6 184.3 C247.2 184.3 243.9 173.7 244.9 165.3 Q252.0 158.0 259.0 160.0 C262.0 159.0 265.0 156.0 263.0 150.0 A113 19 0 0 0 37.0 150.0 Z" fill="#fbf8f1"/><path d="M76.0 98.0 L76.0 142.0 A74 14 0 0 0 224.0 142.0 L224.0 98.0 Z" fill="#f1ebdd"/><g clip-path="url(#ck2)" stroke="#231c1c" stroke-width=".9" opacity=".55"><path d="M79.0 103.6 L81.0 141.4 M82.2 103.0 L84.2 148.3 M85.4 107.7 L87.4 142.0 M88.6 102.9 L90.6 140.7 M91.8 102.2 L93.8 139.6 M95.0 107.9 L97.0 135.1 M98.2 106.2 L100.2 139.9 M101.4 104.2 L103.4 139.6 M104.6 106.6 L106.6 134.8 M221.0 106.7 L219.0 146.4 M217.8 103.3 L215.8 140.4 M214.6 107.9 L212.6 138.8 M211.4 106.8 L209.4 137.9 M208.2 106.4 L206.2 142.6 M205.0 105.1 L203.0 140.1 M201.8 102.2 L199.8 142.2 M198.6 103.7 L196.6 138.7 M195.4 106.2 L193.4 130.5"/></g><path d="M86.1 110.0 L86.1 116.1 M83.9 110.0 L83.9 115.3 M81.7 110.0 L81.7 114.5 M110.4 114.8 L110.4 121.0 M112.6 114.8 L112.6 121.8 M114.8 114.8 L114.8 119.1 M110.8 114.9 L110.8 122.0 M108.6 114.9 L108.6 119.5 M106.4 114.9 L106.4 122.4 M122.6 116.0 L122.6 122.8 M124.8 116.0 L124.8 122.3 M127.0 116.0 L127.0 121.9 M124.9 116.2 L124.9 125.7 M122.7 116.2 L122.7 122.3 M120.5 116.2 L120.5 123.8 M152.6 117.0 L152.6 124.5 M154.8 117.0 L154.8 123.7 M157.0 117.0 L157.0 122.6 M152.4 117.0 L152.4 122.1 M150.2 117.0 L150.2 123.2 M148.0 117.0 L148.0 120.9 M176.8 116.0 L176.8 121.1 M179.0 116.0 L179.0 124.0 M181.2 116.0 L181.2 119.9 M179.5 115.8 L179.5 123.2 M177.3 115.8 L177.3 123.5 M175.1 115.8 L175.1 121.6 M194.8 114.1 L194.8 120.8 M197.0 114.1 L197.0 120.7 M199.2 114.1 L199.2 119.9 M191.9 114.5 L191.9 123.5 M189.7 114.5 L189.7 119.1 M187.5 114.5 L187.5 120.3 M205.5 112.2 L205.5 118.5 M207.7 112.2 L207.7 117.6 M209.9 112.2 L209.9 119.1" stroke-width=".8" opacity=".6"/><path d="M76.0 98.0 C74.0 104.0 77.0 106.0 80.0 106.5 Q84.3 105.9 88.6 109.8 C89.6 117.4 86.2 127.3 98.2 127.3 C110.3 127.3 106.9 121.1 107.9 113.5 Q110.6 111.4 113.3 114.2 C114.3 118.0 112.5 121.8 116.7 121.8 C120.9 121.8 119.1 118.7 120.1 114.8 Q123.7 112.6 127.4 115.3 C128.4 123.5 124.6 130.8 138.7 130.8 C152.8 130.8 149.1 124.2 150.1 116.0 Q152.5 113.5 154.9 116.0 C155.9 121.6 152.6 126.2 164.6 126.2 C176.7 126.2 173.3 120.9 174.3 115.2 Q178.2 112.4 182.0 114.6 C183.0 127.0 180.8 137.1 187.1 137.1 C193.5 137.1 191.3 125.9 192.3 113.5 Q193.3 110.8 194.4 113.2 C195.4 116.8 193.4 119.7 198.7 119.7 C204.1 119.7 202.0 115.3 203.0 111.8 Q211.5 104.5 220.0 106.5 C223.0 106.0 226.0 104.0 224.0 98.0 A74 14 0 0 0 76.0 98.0 Z" fill="#fbf8f1"/><ellipse cx="150" cy="98" rx="62" ry="9" fill="none" stroke-width=".9" opacity=".35"/><path d="M143 50 h14 v48 q-7 4 -14 0 z" fill="#fbf8f1"/><path d="M143 60 l14 -7 M143 72 l14 -7 M143 84 l14 -7 M143 96 l14 -7" stroke="#a8161f" stroke-width="2.6" fill="none"/><path d="M150 50 v-8" fill="none" stroke-width="1.6"/></g><g fill="none" stroke="#a8161f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M150 166 C134 146 104 148 112 162 C118 172 138 170 150 166 Z"/><path d="M150 166 C166 146 196 148 188 162 C182 172 162 170 150 166 Z"/><path d="M148 168 C144 190 140 214 134 240"/><path d="M152 168 C158 190 162 212 170 238"/><circle cx="150" cy="166" r="3.2" fill="#a8161f"/></g><path class="flame" d="M150 14c8 10 10 17 4 23-3 3-6 3-8 0-6-6-4-13 4-23z" fill="#e3a23a" stroke="#231c1c" stroke-width="1.8" style="transform-box:fill-box"/></symbol>
     <clipPath id="ck1"><path d="M37.0 150.0 L37.0 200.0 A113 19 0 0 0 263.0 200.0 L263.0 150.0 Z"/></clipPath><clipPath id="ck2"><path d="M76.0 98.0 L76.0 142.0 A74 14 0 0 0 224.0 142.0 L224.0 98.0 Z"/></clipPath>
   </defs>
 </svg>
@@ -187,34 +215,41 @@ section,.hero{z-index:1}
       <svg class="doodle spk" style="width:16px;left:-14%;top:38%"><use href="#spark"/></svg>
       <svg class="doodle spk" style="width:12px;right:-14%;top:82%;animation-delay:-1s"><use href="#spark"/></svg>
       <svg class="doodle spk" style="width:14px;right:-20%;top:-8%;animation-delay:-.4s"><use href="#spark"/></svg>
-      <div class="stamp"><div class="mat"><img class="bw" src="img/laugh.webp" alt="Инээж буй Хангай"></div></div>
+      <div class="stamp"><div class="mat"><img class="bw" src="img/laugh.webp" alt="Инээж буй Хангай" width="720" height="900" fetchpriority="high"></div></div>
       <svg class="hat"><use href="#hat"/></svg>
     </div>
     <button class="btn pulse" id="open">Урилга нээх</button>
+    <p class="load" id="load" aria-live="polite"></p>
   </div>
 </div>
 
 <main class="col" id="main">
   <svg id="cord" aria-hidden="true">
     <defs>
-      <linearGradient id="cordg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#c2333b"/><stop offset=".45" stop-color="#8e1219"/><stop offset="1" stop-color="#5e0a0f"/></linearGradient>
+      <linearGradient id="cordg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#8e1219"/><stop offset=".45" stop-color="#8e1219"/><stop offset="1" stop-color="#5e0a0f"/></linearGradient>
       <mask id="cordm" maskUnits="userSpaceOnUse"><path id="cordReveal" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/></mask>
     </defs>
     <g mask="url(#cordm)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path id="cordTaper" fill="#8e1219" stroke="none"/>
       <path id="cordBase" stroke="url(#cordg)" stroke-width="7"/>
       <path id="cordA" stroke="#f3c4c1" stroke-width="2"/>
       <path id="cordB" stroke="#4f080c" stroke-width="1.6" opacity=".8"/>
+      <g id="taperStripes"></g>
     </g>
-    <path id="cordLink" fill="none" stroke="url(#cordg)" stroke-width="5" stroke-linecap="round" opacity="0"/>
+    <g id="branches" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+    <g id="cordTip" opacity="0"><circle r="10" fill="#fbf8f3" stroke="#8e1219" stroke-width="2"/><use href="#heart" x="-6.5" y="-6.5" width="13" height="13" color="#8e1219"/></g>
   </svg>
-  <div id="kid" aria-hidden="true">
-    <img src="img/stages/stage-1-egg.webp" alt="">
-    <img src="img/stages/stage-2-bean.webp" alt="">
-    <img src="img/stages/stage-3-womb.webp" alt="">
-    <img src="img/stages/stage-4-newborn.webp" alt="">
-    <img src="img/stages/stage-5-crawl.webp" alt="">
-    <img src="img/stages/stage-6-sit.webp" alt="">
-    <img src="img/stages/stage-7-birthday.webp" alt="">
+  <!-- the story of growing up: each picture pops in when the cord passes its loop -->
+  <div class="st" aria-hidden="true"><img data-src="img/stages/stage-1-egg.webp" alt="" width="420" height="420" decoding="async"></div>
+  <div class="st" aria-hidden="true"><img data-src="img/stages/stage-2-bean.webp" alt="" width="420" height="420" decoding="async"></div>
+  <div class="st" aria-hidden="true"><img data-src="img/stages/stage-3-womb.webp" alt="" width="420" height="420" decoding="async"></div>
+  <div class="st" aria-hidden="true"><img data-src="img/stages/stage-4-newborn.webp" alt="" width="420" height="420" decoding="async"></div>
+  <div class="st" aria-hidden="true"><img data-src="img/stages/stage-5-crawl.webp" alt="" width="420" height="420" decoding="async"></div>
+  <div class="st" aria-hidden="true"><img data-src="img/stages/stage-6-sit.webp" alt="" width="420" height="420" decoding="async"></div>
+  <div class="st fin" aria-hidden="true"><img data-src="img/stages/stage-7-birthday.webp" alt="" width="420" height="420" decoding="async"></div>
+  <div class="intro" id="intro">
+    <video id="introVid" poster="video/intro-first.webp" muted playsinline preload="none" aria-label="Ээж, аав хоёр уулзаж, тэдний хайраас зүрх үүсэх хөдөлгөөнт зураг"></video>
+    <button class="skip" id="skip" type="button">Алгасах ›</button>
   </div>
   <section class="hero" id="hero">
     <h2 class="mark type" id="t2" data-text="МИНИЙ АНХНЫ|ТӨРСӨН ӨДӨР" aria-label="Миний анхны төрсөн өдөр"></h2>
@@ -229,7 +264,7 @@ section,.hero{z-index:1}
         <path class="fl" filter="url(#crayon)" fill="url(#hatch)" d="M62 78 124 22h42v226h34v40H52v-40h44V96L76 112z"/>
         <path class="ol" filter="url(#rough)" d="M62 78 124 22h42v226h34v40H52v-40h44V96L76 112z"/>
       </svg>
-      <img class="cut" src="img/cutout.webp" alt="Хангай">
+      <img class="cut" src="img/cutout.webp" alt="Хангай" width="640" height="905" decoding="async">
       <svg class="hat" aria-hidden="true"><use href="#hat"/></svg>
       <svg class="cake" viewBox="0 0 300 270" aria-hidden="true"><use href="#cake"/></svg>
     </div>
@@ -239,7 +274,7 @@ section,.hero{z-index:1}
   <section>
     <p class="script rv">Хангай</p>
     <div class="wavy rv pop" style="--d:.15s">
-      <img src="img/small.webp" alt="Нярай Хангай">
+      <img src="img/small.webp" alt="Нярай Хангай" width="720" height="900" loading="lazy" decoding="async">
       <svg class="edge" id="edge" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"></svg>
       <svg class="topbow doodle" style="position:absolute"><use href="#bow"/></svg>
       <svg class="doodle spk" style="width:15px;right:-12%;top:20%"><use href="#spark"/></svg>
@@ -252,7 +287,7 @@ section,.hero{z-index:1}
     <p class="script rv">Миний түүх</p>
     <figure class="polaroid rv pop" style="--d:.1s">
       <span class="tape"></span>
-      <img src="img/family.webp" alt="Ээж, аав хоёртойгоо">
+      <img src="img/family.webp" alt="Ээж, аав хоёртойгоо" width="900" height="1342" loading="lazy" decoding="async">
       <figcaption>ээж, аав, би</figcaption>
     </figure>
     <p class="story rv">Гэхдээ уйлах бүрд манай ээж, аав хоёр намайг зөндөө аргадаж, эрхлүүлнээ.</p>
@@ -263,7 +298,7 @@ section,.hero{z-index:1}
     <div class="stampwrap small rv pop">
       <svg class="doodle bow" style="width:40px;right:-24%;top:-6%"><use href="#bow"/></svg>
       <svg class="doodle spk" style="width:15px;left:-16%;top:24%"><use href="#spark"/></svg>
-      <div class="stamp"><div class="mat"><img src="img/home.webp" alt="Одоогийн Хангай"></div></div>
+      <div class="stamp"><div class="mat"><img src="img/home.webp" alt="Одоогийн Хангай" width="760" height="1010" loading="lazy" decoding="async"></div></div>
     </div>
     <p class="story rv">Одоо хар даа, ийм том залуу болчихоод байна.</p>
     <div class="band rv">
@@ -316,11 +351,11 @@ section,.hero{z-index:1}
       <div><b id="cdS">00</b><small>секунд</small></div>
     </div>
     <div class="endrow">
-      <svg class="endcake rv" viewBox="0 0 300 270" aria-hidden="true" style="--d:.2s"><use href="#cake"/></svg>
+      <svg class="endcake rv" viewBox="0 0 300 270" aria-hidden="true" style="--d:.2s"><use href="#cake2"/></svg>
       <div class="strip rv pop" id="strip" style="--d:.15s">
-        <img class="bw" src="img/laugh.webp" alt="">
-        <img class="bw" src="img/small.webp" alt="">
-        <img class="bw" src="img/home.webp" alt="">
+        <img class="bw" src="img/laugh.webp" alt="" width="720" height="900" loading="lazy" decoding="async">
+        <img class="bw" src="img/small.webp" alt="" width="720" height="900" loading="lazy" decoding="async">
+        <img class="bw" src="img/home.webp" alt="" width="760" height="1010" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -330,7 +365,7 @@ section,.hero{z-index:1}
   </footer>
 </main>
 <button class="disc" id="disc" type="button" aria-label="Дууг зогсоох" aria-pressed="true"></button>
-<audio id="bgm" src="music/song.mp3" loop preload="auto"></audio>
+<audio id="bgm" src="music/song.mp3" loop preload="none"></audio>
 
 <script>
 {
@@ -352,7 +387,8 @@ const type=(el,speed=85)=>new Promise(res=>{const txt=el.dataset.text;let i=0;el
  if(reduce){out.innerHTML=txt.replace('|','<br>');el.lastChild.remove();return res()}
  const step=()=>{i++;out.innerHTML=txt.slice(0,i).replace('|','<br>');if(i<txt.length)setTimeout(step,txt[i-1]===' '?speed*1.6:speed);else{setTimeout(()=>el.lastChild&&el.lastChild.remove(),900);res()}};setTimeout(step,300)});
 const fontsReady=document.fonts?document.fonts.ready:Promise.resolve();
-fontsReady.then(()=>type(document.getElementById('t1')));
+/* start typing when the fonts arrive, but never keep the title blank for more than 1.2 s on a slow network */
+Promise.race([fontsReady,new Promise(r=>setTimeout(r,1200))]).then(()=>type(document.getElementById('t1')));
 
 /* reveal on scroll */
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
@@ -372,38 +408,127 @@ const playMusic=()=>{bgm.volume=0;const p=bgm.play();(p&&p.then?p:Promise.resolv
 const pauseMusic=()=>fadeTo(0,()=>bgm.pause());
 disc.addEventListener('click',()=>{wantMusic=bgm.paused;if(wantMusic)playMusic();else{setDisc(false);pauseMusic()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!bgm.paused){bgm.pause()}}else if(wantMusic&&bgm.paused){playMusic()}});
-document.getElementById('open').addEventListener('click',()=>{
+const openBtn=document.getElementById('open'),loadMsg=$id('load');
+let opening=false;
+openBtn.addEventListener('click',async()=>{
+  if(opening)return;opening=true;
   wantMusic=true;playMusic();disc.classList.add('show');
-  cover.classList.add('gone');document.body.classList.remove('locked');scrollTo(0,0);
-  setTimeout(()=>{hero.classList.add('go');type(document.getElementById('t2'),70);watch()},450);
-  setTimeout(()=>startCord(),900);
+  if(!filmOk){openBtn.classList.add('wait');openBtn.classList.remove('pulse');openBtn.textContent='Түр хүлээнэ үү…';
+    await Promise.race([filmReady,new Promise(r=>setTimeout(r,9000))])}
+  cover.classList.add('gone');scrollTo({top:0,behavior:'instant'});
   setTimeout(()=>{cover.style.display='none'},1100);
+  playIntro();
 });
+/* download the opening film completely while the cover is showing, with a quiet progress line */
+let filmOk=false;
+const filmReady=(async()=>{
+  const url='video/intro-web.mp4';
+  try{
+    const r=await fetch(url);if(!r.ok||!r.body)throw 0;
+    const size=+r.headers.get('content-length')||0,reader=r.body.getReader(),parts=[];let got=0;
+    for(;;){const {done,value}=await reader.read();if(done)break;parts.push(value);got+=value.length;
+      if(size)loadMsg.textContent='Ачаалж байна… '+Math.min(99,Math.round(got/size*100))+'%'}
+    vid.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
+  }catch(e){vid.src=url;vid.preload='auto'}
+  await new Promise(res=>{if(vid.readyState>=3)return res();vid.addEventListener('canplaythrough',res,{once:true});vid.addEventListener('error',res,{once:true});setTimeout(res,6000);vid.load()});
+  filmOk=true;loadMsg.textContent='';loadMsg.classList.add('done');
+  /* the story pictures download only after the film, so they never compete with it */
+  document.querySelectorAll('.st img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')});
+  if(bgm.paused&&!wantMusic){bgm.preload='auto';bgm.load()}   /* the music downloads after the film */
+})();
+
+/* the opening film plays with the page locked. As the film's cord reaches the bottom edge (7.1 s) the page cord
+   carries on at the same speed to the bottom of the screen, and the camera starts gliding down before the film ends. */
+const vid=$id('introVid'),skip=$id('skip');
+let introDone=false,growing=false,forceY=-1e9,cordOn=false;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+const mainTop=()=>main.getBoundingClientRect().top+scrollY;
+function playIntro(){
+  vid.currentTime=0;
+  const p=vid.play();
+  (p&&p.then?p:Promise.resolve()).then(()=>{skip.classList.add('show');watchFilm()}).catch(()=>{vid.poster='video/intro-last.webp';setTimeout(()=>{growDown();endIntro()},1200)});
+  vid.addEventListener('ended',()=>{growDown();endIntro()},{once:true});
+  setTimeout(()=>{growDown();endIntro()},12000);  /* safety net if the film stalls */
+}
+/* poll the film's clock on a timer (animation frames can be throttled on phones in power-saving mode) */
+function watchFilm(){
+  const iv=setInterval(()=>{
+    if(introDone){clearInterval(iv);return}
+    const t=vid.currentTime;
+    if(t>=7.1)growDown();
+    if(t>=7.45){clearInterval(iv);endIntro()}
+  },40);
+}
+skip.addEventListener('click',()=>{vid.pause();if(isFinite(vid.duration))vid.currentTime=vid.duration-.05;growDown();endIntro()});
+/* grow the cord from the bottom of the film to the bottom of the screen, at the film's own speed */
+function growDown(){
+  if(growing)return;growing=true;
+  const iv=$id('intro'),vb=iv.offsetTop+iv.offsetHeight,vw=vid.offsetWidth;cordOn=true;
+  const speed=900*vw/1080,t0=performance.now();tau=40;
+  const step=now=>{
+    const target=scrollY+innerHeight+12-mainTop();
+    forceY=Math.min(target,vb+speed*(now-t0)/1000);onScroll();
+    if(forceY<target||!introSettled)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+let introSettled=false;
+function scrollSlow(to,ms,done){
+  if(reduceMo){scrollTo({top:to,behavior:'instant'});done&&done();return}
+  const from=scrollY,t0=performance.now(),ease=t=>-(Math.cos(Math.PI*t)-1)/2;
+  const step=now=>{const t=Math.min(1,(now-t0)/ms);scrollTo({top:from+(to-from)*ease(t),behavior:'instant'});if(t<1)requestAnimationFrame(step);else done&&done()};
+  requestAnimationFrame(step);
+}
+function endIntro(){
+  if(introDone)return;introDone=true;
+  skip.classList.remove('show');
+  document.body.classList.remove('locked');
+  scrollSlow(Math.max(0,hero.offsetTop-90),2400,()=>{introSettled=true});
+  setTimeout(()=>{hero.classList.add('go');type(document.getElementById('t2'),70);watch()},800);
+}
 
 /* umbilical cord: drawn down the page as you scroll */
 const main=document.getElementById('main'),cord=document.getElementById('cord');
-const base=$id('cordBase'),sA=$id('cordA'),sB=$id('cordB'),rev=$id('cordReveal'),link=$id('cordLink');
-const kid=$id('kid'),kidImgs=[...kid.querySelectorAll('img')];
+const base=$id('cordBase'),sA=$id('cordA'),sB=$id('cordB'),rev=$id('cordReveal'),tip=$id('cordTip');
+const sts=[...main.querySelectorAll('.st')];
+/* each picture gets a little burst of sparkles for its "bonk" */
+sts.forEach(s=>s.insertAdjacentHTML('beforeend',[0,60,120,180,240,300].map(a=>`<svg class="b" style="--a:${a+15}deg;--r:${s.classList.contains('fin')?96:78}px"><use href="#spark"/></svg>`).join('')));
 function $id(i){return document.getElementById(i)}
-let samples=[],total=0,shown=0,want=0,STEP=4,cW=0,cMid=0,stageAt=[],stage=-1,tau=110;
+let samples=[],pts=[],total=0,shown=0,want=0,STEP=4,tau=110,trig=[];
+const brLayer=$id('branches'),probe=document.createElementNS('http://www.w3.org/2000/svg','path');
+/* two thin stripes spiralling around a path, so a cord looks twisted.
+   amp and per may be functions of the distance along the path (for the thick start of the cord). */
+function twist(path,amp,per,from=0){
+  const L=path.getTotalLength(),fa=typeof amp==='function'?amp:()=>amp,fp=typeof per==='function'?per:()=>per;
+  let A='',B='',ph=0,first=true;const ptsA=[],ptsB=[];
+  for(let s=0;s<=L;s+=STEP){
+    const p=path.getPointAtLength(s),q=path.getPointAtLength(Math.min(L,s+1));
+    let tx=q.x-p.x,ty=q.y-p.y;const n=Math.hypot(tx,ty)||1;tx/=n;ty/=n;
+    ph+=STEP/fp(s);const o=fa(s)*Math.sin(ph);
+    const a=[p.x-ty*o,p.y+tx*o,s],b=[p.x+ty*o,p.y-tx*o,s];ptsA.push(a);ptsB.push(b);
+    if(s<from)continue;
+    A+=(first?'M':'L')+a[0].toFixed(1)+' '+a[1].toFixed(1);B+=(first?'M':'L')+b[0].toFixed(1)+' '+b[1].toFixed(1);first=false;
+  }
+  return [A,B,L,ptsA,ptsB];
+}
 function buildCord(){
   const W=main.clientWidth,H=main.offsetHeight,mid=W/2,secs=[...main.querySelectorAll(':scope>section')];
   cord.setAttribute('viewBox',`0 0 ${W} ${H}`);cord.style.height=H+'px';
   $id('cordg').setAttribute('y2',H);
   const side=[W-17,17],gaps=secs.slice(1).map(s=>s.offsetTop);
-  cW=W;cMid=mid;
-  /* which picture rides the tip: egg, bean (hero), womb, newborn (baby photo), crawling (firsts), sitting (big boy + date), birthday (end) */
-  const hero=secs[0];
-  stageAt=[hero.offsetTop+hero.offsetHeight*.42,gaps[0],(gaps[0]+gaps[1])/2,gaps[1],gaps[2],gaps[4]];
-  /* start at the top-left, run down beside the hero, then loop between sections */
-  let d=`M17 14 C9 ${gaps[0]*.35},25 ${gaps[0]*.65},17 ${gaps[0]-70}`,x=17;
+  /* between sections the cord hangs across like a garland; the pictures hang straight down from it.
+     gap 1: egg + bean, gap 2: womb + newborn, gap 3: crawling, gap 4: sitting; the birthday boy ends the cord */
+  const S=Math.min(118,W*.31),plan=[[0,0],[0,1],[1,0],[1,1],[2,'c'],[3,'c']];
+  const geo=plan.map(([gi,n])=>{const dir=gi%2?-1:1;return{g:gaps[gi],cx:n==='c'?mid:mid+(n?1:-1)*dir*W*.25}});
+  /* start at the top-left, run down beside the hero */
+  /* the cord starts exactly where the film's cord leaves the bottom of the video, then moves to the left edge */
+  const iv=$id('intro'),vb=iv.offsetTop+iv.offsetHeight,vw=vid.offsetWidth,c0=mid,y2=vb+132,h0=gaps[0]-100-y2;
+  let d=`M${c0} ${vb-3} C${c0} ${vb+78},17 ${vb+44},17 ${y2} C9 ${y2+h0*.35},25 ${y2+h0*.65},17 ${gaps[0]-100}`,x=17;
   gaps.forEach((g,i)=>{
     const to=side[i%2],dir=i%2?-1:1;
-    if(i>0){const y0=gaps[i-1]+70,y1=g-70,h=y1-y0;d+=` C${x-dir*16} ${y0+h*.33},${x+dir*16} ${y0+h*.66},${x} ${y1}`}
-    d+=` C${x} ${g-30},${mid-dir*55} ${g-8},${mid} ${g}`+
-       ` C${mid+dir*48} ${g+10},${mid+dir*40} ${g-58},${mid} ${g-46}`+
-       ` C${mid-dir*30} ${g-36},${mid-dir*6} ${g+14},${mid+dir*30} ${g+22}`+
-       ` C${to-dir*40} ${g+30},${to} ${g+40},${to} ${g+70}`;
+    if(i>0){const y0=gaps[i-1]-8,y1=g-100,h=y1-y0;d+=` C${x-dir*14} ${y0+h*.33},${x+dir*14} ${y0+h*.66},${x} ${y1}`}
+    d+=` C${x} ${g-62},${mid-dir*W*.32} ${g-44},${mid} ${g-44}`+
+       ` C${mid+dir*W*.32} ${g-44},${to} ${g-60},${to} ${g-8}`;
     x=to;
   });
   const fb=$id('footbow').getBoundingClientRect(),fy=fb.top-main.getBoundingClientRect().top+4;
@@ -412,54 +537,71 @@ function buildCord(){
   const sx=rel(st,'offsetLeft')+st.offsetWidth/2,sT=rel(st,'offsetTop'),sBot=sT+st.offsetHeight;
   d+=` C${x} ${sT-110},${sx+26} ${sT-70},${sx} ${sT-6} L${sx} ${sBot-40}`;
   d+=` C${sx} ${sBot+40},${sx-12} ${fy-80},${(sx+mid)/2} ${fy-40} S${mid} ${fy-24},${mid} ${fy}`;
+  /* the birthday boy hangs from the very end of the cord, holding it */
+  const F=Math.min(190,W*.5);
+  Object.assign(sts[6].style,{width:F+'px',height:F+'px',left:(mid-F/2)+'px',top:(fy-3)+'px'});
   base.setAttribute('d',d);rev.setAttribute('d',d);
-  total=base.getTotalLength();samples=[];let A='',B='',maxY=-1e9;
-  for(let s=0;s<=total;s+=STEP){
-    const p=base.getPointAtLength(s),q=base.getPointAtLength(Math.min(total,s+1));
-    let tx=q.x-p.x,ty=q.y-p.y;const n=Math.hypot(tx,ty)||1;tx/=n;ty/=n;
-    const o=2.4*Math.sin(s/9);
-    A+=(s?'L':'M')+(p.x-ty*o).toFixed(1)+' '+(p.y+tx*o).toFixed(1);
-    B+=(s?'L':'M')+(p.x+ty*o).toFixed(1)+' '+(p.y-tx*o).toFixed(1);
-    maxY=Math.max(maxY,p.y);samples.push(maxY);
+  /* the first stretch matches the film's cord (36/1080 of the video width, tight twist) and thins to 7px */
+  const w0=Math.max(7,36/1080*vw),T=240,k=s=>{if(s>=T)return 0;const u=s/T;return 1-u*u*(3-2*u)},wid=s=>7+(w0-7)*k(s);
+  const [A,B,L,pA,pB]=twist(base,s=>2.4*wid(s)/7,s=>9-5*k(s),T);total=L;sA.setAttribute('d',A);sB.setAttribute('d',B);
+  let left='',right=[];
+  for(let s=0;s<=T+8;s+=STEP){
+    const p=base.getPointAtLength(s),q=base.getPointAtLength(s+1);let tx=q.x-p.x,ty=q.y-p.y;const n=Math.hypot(tx,ty)||1;tx/=n;ty/=n;const h=wid(s)/2;
+    left+=(s?'L':'M')+(p.x-ty*h).toFixed(1)+' '+(p.y+tx*h).toFixed(1);right.unshift((p.x+ty*h).toFixed(1)+' '+(p.y-tx*h).toFixed(1));
   }
-  sA.setAttribute('d',A);sB.setAttribute('d',B);
+  $id('cordTaper').setAttribute('d',left+'L'+right.join('L')+'Z');
+  let seg='';
+  for(let i=1;i<pA.length&&pA[i][2]<=T+STEP;i++){
+    const w=wid(pA[i][2])/7;
+    seg+=`<path d="M${pA[i-1][0].toFixed(1)} ${pA[i-1][1].toFixed(1)}L${pA[i][0].toFixed(1)} ${pA[i][1].toFixed(1)}" stroke="#f3c4c1" stroke-width="${(2*w).toFixed(2)}"/>`+
+         `<path d="M${pB[i-1][0].toFixed(1)} ${pB[i-1][1].toFixed(1)}L${pB[i][0].toFixed(1)} ${pB[i][1].toFixed(1)}" stroke="#4f080c" stroke-width="${(1.6*w).toFixed(2)}" opacity=".8"/>`;
+  }
+  $id('taperStripes').innerHTML=seg;
+  samples=[];pts=[];let maxY=-1e9;
+  for(let s=0;s<=total;s+=STEP){const p=base.getPointAtLength(s);pts.push([p.x,p.y]);maxY=Math.max(maxY,p.y);samples.push(maxY)}
+  const nearest=([x,y],from=0)=>{let bi=from,bd=1e18;for(let i=from;i<pts.length;i++){const dd=(pts[i][0]-x)**2+(pts[i][1]-y)**2;if(dd<bd){bd=dd;bi=i}}return bi};
+  /* branches: short straight twisted threads dropping from the garland into each picture's own cord */
+  const was=[...brLayer.children].map(b=>b.classList.contains('on'));
+  brLayer.innerHTML='';trig=[];
+  geo.forEach((o,k)=>{
+    let bi=0,bd=1e9;pts.forEach(([px,py],i)=>{if(py>o.g-104&&py<o.g-2&&Math.abs(px-o.cx)<bd){bd=Math.abs(px-o.cx);bi=i}});
+    const yc=pts[bi][1],top=yc+18;trig[k]=bi*STEP;
+    Object.assign(sts[k].style,{width:S+'px',height:S+'px',left:(o.cx-S/2)+'px',top:top+'px'});
+    probe.setAttribute('d',`M${o.cx} ${yc}L${o.cx} ${top+3}`);
+    const [a,b]=twist(probe,1.2,5),dd=probe.getAttribute('d');
+    brLayer.insertAdjacentHTML('beforeend',`<g class="br${was[k]?' on':''}"><path class="brp" pathLength="1" d="${dd}" stroke="#8e1219" stroke-width="4"/><path class="brp" pathLength="1" d="${a}" stroke="#f3c4c1" stroke-width="1.1"/><path class="brp" pathLength="1" d="${b}" stroke="#4f080c" stroke-width="1" opacity=".8"/></g>`);
+  });
+  trig[6]=total-4;
   shown=Math.min(shown,total);rev.style.strokeDasharray=total;rev.style.strokeDashoffset=total-shown;onScroll();
 }
 function onScroll(){
-  if(!samples.length)return;
+  if(!samples.length||!cordOn)return;
   const maxS=document.documentElement.scrollHeight-innerHeight,near=Math.min(1,Math.max(0,(scrollY-(maxS-innerHeight*.6))/(innerHeight*.6)));
-  const lineY=scrollY+innerHeight*(.62+.38*near)+near*40-(main.getBoundingClientRect().top+scrollY);
+  const lineY=Math.max(forceY,scrollY+innerHeight*(.62+.38*near)+near*40-(main.getBoundingClientRect().top+scrollY));
   let lo=0,hi=samples.length-1;while(lo<hi){const m=(lo+hi+1)>>1;samples[m]<=lineY?lo=m:hi=m-1}
-  want=samples[0]>lineY?0:lo*STEP;
+  /* the cord only ever grows: scrolling back up leaves it drawn */
+  want=Math.max(want,samples[0]>lineY?0:lo*STEP);
   if(!raf)raf=requestAnimationFrame(frame);
 }
 let raf=0;
 let lastT=0;
-function placeKid(){
-  if(shown<=2){kid.classList.remove('vis');link.setAttribute('opacity',0);return}
-  const p=base.getPointAtLength(shown);
-  /* bigger in the open loops between sections, smaller along the edges */
-  const c=1-Math.min(1,Math.abs(p.x-cMid)/(cMid-17)),S=80+90*c;
-  const fx=Math.min(cW-S*.3,Math.max(S*.3,p.x)),fy=p.y+6;
-  kid.style.width=kid.style.height=S+'px';
-  kid.style.transform=`translate(${(fx-S/2).toFixed(1)}px,${fy.toFixed(1)}px)`;
-  link.setAttribute('d',`M${p.x} ${p.y}C${p.x} ${p.y+6},${fx} ${fy-6},${fx} ${fy+3}`);link.setAttribute('opacity',1);
-  let k=0;while(k<stageAt.length&&p.y>=stageAt[k])k++;
-  if(k!==stage){stage=k;kidImgs.forEach((im,i)=>im.classList.toggle('on',i===k))}
-  kid.classList.add('vis');
+function placeTip(){
+  if(shown<=250){tip.setAttribute('opacity',0);return}
+  const p=base.getPointAtLength(shown),end=shown>=total-4;
+  tip.setAttribute('transform',`translate(${p.x} ${p.y})`);tip.setAttribute('opacity',end?0:1);
+  /* "bonk": once the tip passes a picture's loop, it pops in and stays */
+  sts.forEach((s,k)=>{if(!s.classList.contains('pop')&&shown>=trig[k]){s.classList.add('pop');const b=brLayer.children[k];if(b)b.classList.add('on')}});
 }
 function frame(t){
   const dt=lastT&&t?Math.min(500,t-lastT):16;lastT=t||0;
   shown+=(want-shown)*(1-Math.exp(-dt/tau));if(Math.abs(want-shown)<.5)shown=want;
   rev.style.strokeDashoffset=total-shown;
-  placeKid();
-  if(shown!==want)raf=requestAnimationFrame(frame);else{raf=0;lastT=0;tau=110}
+  placeTip();
+  if(shown!==want)raf=requestAnimationFrame(frame);else{raf=0;lastT=0;if(introSettled)tau=110}
 }
-/* when the invitation opens, grow the cord slowly from the egg */
-function startCord(){shown=0;tau=reduceMo?1:1000;rev.style.strokeDashoffset=total;onScroll()}
 const reduceMo=matchMedia('(prefers-reduced-motion: reduce)').matches;
-addEventListener('scroll',()=>{if(!reduceMo)onScroll()},{passive:true});
-let rt;const rebuild=()=>{clearTimeout(rt);rt=setTimeout(()=>{buildCord();if(reduceMo){want=shown=total;frame()}},120)};
+addEventListener('scroll',()=>{if(introSettled)tau=110;if(!reduceMo)onScroll()},{passive:true});
+let rt;const rebuild=()=>{clearTimeout(rt);rt=setTimeout(()=>{buildCord();if(reduceMo&&cordOn){want=shown=total;frame()}},120)};
 addEventListener('resize',rebuild);addEventListener('load',rebuild);fontsReady.then(rebuild);
 new ResizeObserver(rebuild).observe(main);
 

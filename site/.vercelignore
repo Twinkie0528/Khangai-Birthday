@@ -1,0 +1,7 @@
+# Source files kept locally but never loaded by the page (about 13.8 MB).
+# The page uses the .webp / intro-web.mp4 versions instead.
+img/stages/*.png
+img/vinyl.png
+video/intro.mp4
+video/intro-last.png
+video/key-*.png
